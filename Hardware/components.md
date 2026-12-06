@@ -1,36 +1,105 @@
-# Hardware Components
+# Hardware Components and Specifications
 
-## Components Used
+## 1. Hardware Overview
 
-| Component | Quantity | Purpose |
-|---|---:|---|
-| Arduino UNO | 1 | Main microcontroller |
-| L298N Motor Driver Modules | 4 (reported; verify configuration) | DC motor control |
-| DC Motors | 4 | Rover movement |
-| Analog IR Sensor Array | 1 (5 sensors reported) | Line detection |
-| Ultrasonic Sensor | 1 | Obstacle distance detection |
-| Robot Chassis | 1 | Mechanical structure |
-| Power Supply | To be confirmed | System power |
+The Line Follower Rover consists of an Arduino-based embedded control system, infrared sensing modules, motor driver circuits and a four-wheel DC motor platform.
 
-## Component Functions
+The hardware is designed to support line tracking and obstacle detection.
 
-### Arduino UNO
-Acts as the main controller and processes sensor inputs to determine rover movement.
+## 2. Bill of Materials (BOM)
 
-### L298N Motor Driver
-Interfaces the Arduino with DC motors and controls motor direction.
+| S.No. | Component | Quantity | Function |
+|---|---|---:|---|
+| 1 | Arduino UNO | 1 | Central processing and control |
+| 2 | L298N Motor Driver Modules | 4 (reported) | DC motor interfacing and control |
+| 3 | DC Geared Motors | 4 | Mechanical movement |
+| 4 | Analog IR Sensor Array | 1 (5 sensors) | Line detection |
+| 5 | Ultrasonic Sensor | 1 | Distance measurement |
+| 6 | Robot Chassis | 1 | Mechanical support |
+| 7 | Power Supply | To be confirmed | Electrical power distribution |
 
-### Infrared Sensor Array
-Detects the contrast between a black line and a white surface.
+## 3. Component Specifications and Functions
 
-### Ultrasonic Sensor
-Measures the distance between the rover and nearby obstacles.
+### 3.1 Arduino UNO
 
-### DC Motors
-Provide mechanical movement to the four-wheel rover.
+**Role:** Main controller
 
-## Verification Notes
+- Processes sensor input signals.
+- Executes the line-following control algorithm.
+- Generates motor control signals.
+- Provides digital I/O and PWM interfaces.
 
-The recovered firmware currently documents three digital IR sensors and one L298N controlling two motor outputs.
+### 3.2 L298N Motor Driver Modules
 
-The reported five-channel analog sensor array and four-driver configuration require further hardware verification.
+**Role:** Motor interfacing
+
+- Interfaces the controller with DC motors.
+- Controls motor rotation direction.
+- Supports PWM-based speed control.
+- Provides motor-driving capability.
+
+The reported hardware configuration includes four motor driver modules. The exact motor-to-driver arrangement requires verification.
+
+### 3.3 DC Geared Motors
+
+**Role:** Mechanical actuation
+
+- Convert electrical energy into mechanical rotation.
+- Provide movement to the four-wheel platform.
+- Enable forward and turning movements.
+
+### 3.4 Analog Infrared Sensor Array
+
+**Role:** Line detection
+
+- Consists of five reported sensing elements.
+- Detects surface contrast between black and white.
+- Provides sensor information for navigation.
+
+### 3.5 Ultrasonic Sensor
+
+**Role:** Obstacle distance measurement
+
+- Measures distance to nearby objects.
+- Provides input for obstacle detection.
+- Intended to support autonomous obstacle avoidance.
+
+### 3.6 Robot Chassis
+
+**Role:** Mechanical structure
+
+- Supports the electronic components.
+- Holds the motor and wheel assembly.
+- Provides the physical platform for the rover.
+
+### 3.7 Power Supply
+
+**Role:** Electrical power distribution
+
+The power supply provides electrical energy to the controller and motor-driving system. The original voltage ratings and power distribution arrangement require verification.
+
+## 4. Hardware Integration
+
+The Arduino UNO acts as the central controller. The sensing modules provide environmental information, while the motor driver modules interface with the DC motors.
+
+The infrared sensing system is intended for line tracking, and the ultrasonic sensor is included for distance measurement and obstacle detection.
+
+## 5. Configuration Verification
+
+The reported hardware inventory and available firmware are not yet fully reconciled.
+
+| Hardware feature | Documentation status |
+|---|---|
+| Arduino UNO | Reported |
+| Four DC motors | Reported |
+| Four L298N modules | Reported; arrangement unverified |
+| Five-element analog IR array | Reported; wiring unverified |
+| Ultrasonic sensor | Reported; integration unverified |
+| Three digital IR inputs in firmware | Implemented |
+| Two motor-control channels in firmware | Implemented |
+
+## 6. Conclusion
+
+The hardware combines embedded control, infrared sensing, motor interfacing and ultrasonic distance measurement to form a mobile robotic platform.
+
+Further integration and verification are required to document the complete hardware configuration.
