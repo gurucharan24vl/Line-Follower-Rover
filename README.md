@@ -1,56 +1,59 @@
-# 4-Wheel Line Follower Rover with Obstacle Detection
+# 4-Wheel Autonomous Line Follower Rover with Obstacle Detection
 
 ## Project Overview
 
-This project involves the development of an Arduino UNO-based four-wheel robotic rover designed for autonomous line following and obstacle detection.
+The 4-Wheel Line Follower Rover is an Arduino UNO-based robotic vehicle designed for autonomous navigation using infrared sensing and motor control.
 
-The rover uses infrared sensors to identify and follow a black line on a white surface. An ultrasonic sensor is included for detecting obstacles in its path.
+The system is designed to follow a black line on a white surface using an infrared sensor array. An ultrasonic sensor is included in the hardware design for obstacle detection.
 
-The project combines embedded systems, sensor interfacing, motor control and basic autonomous navigation.
+The project demonstrates embedded systems programming, sensor interfacing, DC motor control and autonomous robotic navigation.
+
+## Key Features
+
+- Arduino UNO-based embedded control system.
+- Four-wheel robotic platform.
+- Infrared-based line detection.
+- Black-line tracking on a white surface.
+- DC motor direction and speed control.
+- Ultrasonic sensor-based obstacle detection hardware.
 
 ## Hardware Components
 
-| Component                  |                                   Quantity |
-| -------------------------- | -----------------------------------------: |
-| Arduino UNO                |                                          1 |
-| L298N Motor Driver Modules | 4 (reported; configuration to be verified) |
-| DC Motors                  |                                          4 |
-| Analog IR Sensor Array     |                     1 (5 sensors reported) |
-| Ultrasonic Sensor          |                                          1 |
-| Robot Chassis              |                                          1 |
-| Power Supply               |                           To be documented |
+| Component | Quantity |
+|---|---:|
+| Arduino UNO | 1 |
+| L298N Motor Driver Modules | 4 (reported configuration) |
+| DC Motors | 4 |
+| Analog IR Sensor Array | 1 (5 sensors) |
+| Ultrasonic Sensor | 1 |
+| Robot Chassis | 1 |
+| Power Supply | To be documented |
 
-## Project Features
+## Software and Technologies
 
-- Autonomous line-following concept.
-- Black-line detection on a white surface.
-- Four-wheel drive platform.
-- Ultrasonic obstacle detection.
-- Arduino-based embedded control.
+- Arduino IDE
+- Embedded C/C++ (Arduino framework)
+- Arduino UNO
+- Infrared sensing
+- PWM motor control
 
-## Working Principle
+## System Working Principle
 
 ### 1. Line Detection
 
-The infrared sensor array detects the contrast between the black line and the white background.
+The infrared sensors detect the contrast between the black tracking line and the white surface.
 
-The sensor readings are processed by the Arduino UNO to determine the rover's position relative to the line.
+### 2. Sensor Processing
 
-### 2. Motor Control
+The Arduino processes sensor readings and determines the appropriate movement command.
 
-The motor driver modules interface the Arduino with the DC motors and provide the required motor direction control.
+### 3. Motor Control
 
-### 3. Obstacle Detection
+Motor driver modules interface the Arduino with the DC motors, allowing control over motor direction and speed.
 
-The ultrasonic sensor measures the distance to objects in front of the rover.
+### 4. Obstacle Detection
 
-The obstacle avoidance response requires further verification against the original hardware implementation.
-
-## Software
-
-- Arduino IDE
-- Arduino C/C++
-- Arduino UNO platform
+The ultrasonic sensor is included in the hardware configuration to measure the distance to nearby objects. Its integration with the current firmware remains a development item.
 
 ## Repository Structure
 
@@ -58,35 +61,47 @@ The obstacle avoidance response requires further verification against the origin
 Line-Follower-Rover/
 │
 ├── README.md
-├── Arduino_Code/
-│   └── existing_line_follower/
-│       └── existing_line_follower.ino
+│
+├── existing_line_follower.ino
 │
 ├── Hardware/
+│   ├── components.md
+│   └── connections.md
+│
 ├── Documentation/
+│   ├── working-principle.md
+│   └── flowchart.md
+│
 └── Images/
 ```
 
-## Firmware Notes
+## Current Firmware Implementation
 
-The available recovered Arduino sketch uses three digital IR sensors and one L298N motor driver controlling left and right motor outputs.
+The available Arduino firmware implements line-following logic using three digital IR sensor inputs and two motor-control channels.
 
-The original five-sensor and four-driver hardware configuration has not yet been reconciled with this sketch.
+The reported five-sensor analog array, four-driver configuration and ultrasonic obstacle-avoidance functionality require further integration and hardware verification.
 
-The firmware is therefore preserved as recovered code and is not claimed to be the complete original four-motor implementation.
+## Applications
 
-## Project Status
-
-Hardware project completed previously. Original firmware and complete wiring documentation are unavailable. Software documentation and firmware reconstruction are in progress.
+- Autonomous mobile robotics
+- Embedded systems development
+- Sensor-based navigation
+- Robotics and automation education
 
 ## Future Improvements
 
-- Reconstruct and verify the complete four-motor firmware.
-- Integrate five-channel IR sensor processing.
-- Verify ultrasonic obstacle-handling behaviour.
-- Document complete hardware connections.
-- Add photographs and testing results.
+- Integrate all five IR sensor channels.
+- Implement ultrasonic obstacle detection and avoidance.
+- Complete four-motor driver integration.
+- Improve line tracking using sensor calibration.
+- Perform hardware testing and performance evaluation.
+
+## Project Status
+
+The physical rover was assembled and operated as a project. The current repository documents the available Arduino implementation, hardware configuration and ongoing firmware documentation.
 
 ## Author
 
-Developed as an embedded systems and robotics project using Arduino UNO.
+Guru Charan
+
+Arduino | Embedded Systems | Robotics
