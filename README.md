@@ -2,6 +2,8 @@
 
 ## Project Overview
 
+![Line Follower Rover Prototype](Images/Model_.jpeg)
+
 The 4-Wheel Line Follower Rover is an Arduino UNO-based robotic vehicle designed for autonomous navigation using infrared sensing and motor control.
 
 The system is designed to follow a black line on a white surface using an infrared sensor array. An ultrasonic sensor is included in the hardware design for obstacle detection.
