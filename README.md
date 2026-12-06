@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project involves the development of an Arduino UNO-based four-wheel robotic rover designed foir autonomous line following and obstacle detection.
+This project involves the development of an Arduino UNO-based four-wheel robotic rover designed for autonomous line following and obstacle detection.
 
 The rover uses infrared sensors to identify and follow a black line on a white surface. An ultrasonic sensor is included for detecting obstacles in its path.
 
