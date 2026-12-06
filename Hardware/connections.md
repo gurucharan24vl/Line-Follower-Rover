@@ -1,77 +1,82 @@
-# Hardware Connections
+# Hardware Connections and Interfacing
 
-## 1. Controller
+## 1. System Architecture
 
-**Microcontroller:** Arduino UNO
+The rover uses an Arduino UNO as its central controller. Sensor modules provide input signals, while motor driver modules interface the controller with the DC motors.
 
-The Arduino UNO acts as the central controller, processing sensor inputs and controlling motor driver signals.
+## 2. Arduino UNO Pin Configuration
 
-## 2. Infrared Sensor Connections
+### 2.1 Pin Assignments in Available Firmware
 
-**Sensor type:** Analog IR sensor array (5 sensors reported)
+| Component | Signal | Arduino Pin |
+|---|---|---|
+| Left IR Sensor | Digital Output | D2 |
+| Centre IR Sensor | Digital Output | D3 |
+| Right IR Sensor | Digital Output | D4 |
+| L298N | ENA | D5 |
+| L298N | ENB | D6 |
+| L298N | IN1 | D7 |
+| L298N | IN2 | D8 |
+| L298N | IN3 | D9 |
+| L298N | IN4 | D10 |
 
-The sensor array is intended to detect a black line on a white surface.
+These assignments describe the available three-digital-sensor and two-motor-channel firmware.
 
-The original five-channel wiring details are unavailable and require verification.
+## 3. Infrared Sensor Interfacing
 
-### Recovered Firmware Pin Configuration
+The reported hardware includes a five-element analog infrared sensor array.
 
-| Sensor | Arduino Pin |
+Its intended function is to detect the contrast between a black tracking line and a white surface.
+
+The original analog sensor pin assignments and calibration values are unavailable.
+
+The current firmware instead uses three digital inputs on D2, D3 and D4.
+
+## 4. Motor Driver Interfacing
+
+The available firmware uses one L298N motor driver control interface.
+
+The two motor channels are controlled using:
+
+- Enable signals for PWM speed control.
+- Input signals for motor direction control.
+
+The reported four-module motor driver configuration requires separate wiring verification.
+
+## 5. Ultrasonic Sensor Interfacing
+
+The reported ultrasonic sensor is intended to measure the distance between the rover and nearby obstacles.
+
+The original trigger and echo pin assignments are not available.
+
+Ultrasonic sensing is not implemented in the available firmware.
+
+## 6. Power and Ground Connections
+
+The original power distribution arrangement is unavailable.
+
+The following details require verification:
+
+- Motor supply voltage.
+- Arduino supply arrangement.
+- Motor driver supply connections.
+- Common ground connections.
+- Current requirements of the motors.
+
+## 7. Interfacing Verification
+
+| Interface | Current Status |
 |---|---|
-| Left | D2 |
-| Center | D3 |
-| Right | D4 |
-
-Note: These are the three digital sensor inputs used in the recovered firmware, not verified connections for the original five-channel analog array.
-
-## 3. Motor Driver Connections
-
-**Driver:** L298N
-
-The recovered firmware contains the following pin configuration:
-
-| Signal | Arduino Pin |
-|---|---|
-| ENA | D5 |
-| IN1 | D7 |
-| IN2 | D8 |
-| ENB | D6 |
-| IN3 | D9 |
-| IN4 | D10 |
-
-These signals control two motor-output channels in the recovered sketch.
-
-The original four-driver and four-motor wiring configuration remains unverified.
-
-## 4. Ultrasonic Sensor
-
-**Sensor:** Ultrasonic distance sensor
-
-Purpose:
-- Detect objects in front of the rover.
-- Measure distance to nearby obstacles.
-- Support obstacle detection functionality.
-
-The original trigger and echo pin assignments are unavailable.
-
-## 5. Power Supply
-
-The original power supply arrangement has not been recovered.
-
-The motor supply, controller supply and common ground connections require hardware verification.
-
-## 6. Wiring Verification Status
-
-| Connection | Status |
-|---|---|
-| Arduino UNO controller | Confirmed component |
-| Three digital IR inputs | Confirmed in recovered firmware |
-| Two motor control channels | Confirmed in recovered firmware |
-| Five-channel analog IR wiring | Unverified |
-| Four motor driver wiring | Unverified |
-| Ultrasonic trigger/echo pins | Unverified |
+| Arduino UNO | Reported hardware |
+| Three digital IR inputs | Defined in firmware |
+| Two motor control channels | Defined in firmware |
+| Five analog IR inputs | Not defined in firmware |
+| Four motor driver modules | Wiring unverified |
+| Ultrasonic trigger and echo | Not defined in firmware |
 | Power distribution | Unverified |
 
-## Note
+## 8. Conclusion
 
-This document distinguishes recovered firmware pin assignments from the original hardware configuration. Unverified connections should not be treated as confirmed wiring.
+The interfacing architecture connects the Arduino UNO with the sensing and motor-driving subsystems.
+
+Complete wiring verification is required before reproducing the reported four-wheel hardware configuration.
